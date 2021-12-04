@@ -24,3 +24,8 @@ Meta-policies are policies about which policies can coexist in the system or wha
 
 # Annotated Base-Class Diagram
 ![](https://github.com/29Esther/quarter-project/blob/resources/pic1.png)
+
+# Reference
+* N. Damianou, N. Dulay, E. Lupu, and M. Slo-man, *“The ponder Policy specification Language”*, Proceedings of Int’l Wksp on Policies for Distributed systems and networks, UK, 2001, pp 88-106.
+* Damianou, N., N. Dulay, E. Lupu, and M. Sloman, *“Ponder: A Language for Specifying Security and Management Policies for Distributed Systems”*, The Language Specification - Version 2.2. Research Report DoC 2000/1, Imperial College of Science Technology and Medicine, Department of Computing, London, 3 April, 2000.
+* Tonti, G., Bradshaw, J. M., Jeffers, R., Montanari,R., Suri, N., Uszok, A.: *Semantic web languages for policy representation and reasoning: A comparison of KAoS, Rei and Ponder*. In: The Semantic Web – ISWC 2003. Vol LNCS 2870/2003.419-437
