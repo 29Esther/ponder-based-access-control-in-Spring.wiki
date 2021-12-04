@@ -52,7 +52,7 @@ We used spring boot + PostgreSQL + spring MVC + spring data rest to build the va
 
 # Test Steps & Results
 1. The library will compile the policy configuration into Java Classes, as indicated in [this file](<tbu:some-link-here>).
-2. The user obtains a JWT token. You could use any user mentioned in the above section. And you will get a token with role information claimed(marked in the red box below). Other information can be configured on the KeyCloak admin page.
+2. The user obtains a JWT token. You could use any user [mentioned in the above section](https://github.com/29Esther/quarter-project/wiki/A-Ponder-based-Access-Control-in-Spring-Framework#users-roles-and-actions-mapping). And you will get a token with role information claimed(marked in the red box below). Other information can be configured on the KeyCloak admin page.
 ![jwt](https://github.com/29Esther/quarter-project/blob/resources/jwt.png?raw=true)
 3. Using the token to call some APIs. The application will reject/accept the user's requests based on the policy configurations.
 #### A successful call
