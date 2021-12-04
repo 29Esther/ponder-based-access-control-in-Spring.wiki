@@ -61,5 +61,6 @@ We used spring boot + PostgreSQL + spring MVC + spring data rest to build the va
 ![a forbidden call](https://github.com/29Esther/quarter-project/blob/resources/a-forbidden-call.png?raw=true)
 
 [Here for more information on the setting of the authentication server.](https://github.com/29Esther/quarter-project/wiki/Authorization-Server-Setting)
+
 [Here for more information on the testing cases of the authentication server.](https://github.com/29Esther/quarter-project/wiki/Test-Document)
 
