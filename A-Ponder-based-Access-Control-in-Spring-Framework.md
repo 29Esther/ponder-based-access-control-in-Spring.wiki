@@ -147,7 +147,7 @@ public class AuthPolicy {
 }
 ```
 
-Listing 1. Ponder Expression of Authentication Policy and its DTO.
+Listing 3. Ponder Expression of Authentication Policy and its DTO.
 
 ```Ponder
 inst ( auth+ | auth– ) policyName {
@@ -179,7 +179,7 @@ public class ActionFilter {
 }
 ```
 
-Listing 2. Ponder Expression of Information Filter Policy and its DTO.
+Listing 4. Ponder Expression of Information Filter Policy and its DTO.
 
 ```Ponder
 inst refrain policyName {
@@ -203,7 +203,7 @@ public class RefrainPolicy {
 }
 ```
 
-Listing 3. Ponder Expression of Refrain Policy and its DTO.
+Listing 5. Ponder Expression of Refrain Policy and its DTO.
 
 #### Permission Checking
 
