@@ -206,7 +206,7 @@ We used spring boot + PostgreSQL + spring MVC + spring data rest to build the va
 #### Class Diagram
 ![class diagram](https://github.com/29Esther/quarter-project/blob/resources/class-diagram.png?raw=true)
 #### Users, Roles, and Actions Mapping
-![validate logic](https://github.com/29Esther/quarter-project/blob/resources/validate-logic.png?raw=true)
+![validate logic](https://github.com/29Esther/quarter-project/blob/resources/validate-logic.jpg?raw=true)
 
 # Test Steps & Results
 1. The library will compile the policy configuration into Java Classes, as indicated in [this file](https://github.com/29Esther/quarter-project/blob/main/output.txt).
