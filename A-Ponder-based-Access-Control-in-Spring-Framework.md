@@ -42,17 +42,9 @@ The annotation support the following file type, please check the link to find th
 * Other beans may also be supported
 
 # Implementation
+## The Ponder “Compiler”
 
-### The Validation App
-We used spring boot + PostgreSQL + spring MVC + spring data rest to build the validation app. The main purpose of the app is to validate the library, so we minimized the logic part and emphasis on the different main usage support exploration parts.
-#### Class Diagram
-![class diagram](https://github.com/29Esther/quarter-project/blob/resources/class-diagram.png?raw=true)
-#### Users, Roles, and Actions Mapping
-![validate logic](https://github.com/29Esther/quarter-project/blob/resources/validate-logic.png?raw=true)
-
-### The Ponder “Compiler”
-
-This ponder compiler supports three kinds of access control policies: the authentication policies, the information filtering policies, and the refrain policies. The compiler first gets the Ponder specifications from a text file, builds a grammar tree, and then converts the tree to Data Transfer Objects (DTOs).
+This Ponder compiler supports three kinds of access control policies: the authentication policies, the information filtering policies, and the refrain policies. The compiler first gets the Ponder specifications from a text file, builds a grammar tree, and then converts the tree to Data Transfer Objects (DTOs).
 
 #### Syntax checking and tree building
 
@@ -209,10 +201,15 @@ Listing 5. Ponder Expression of Refrain Policy and its DTO.
 
 In the second step, the EnablePonderCheck service gets a list of authentication policy DTOs, a list of information filter policy and a list of refrain policy DTOs. By default, there is no access permission for any target objects to perform the actions. In the init state, the service instantiates two "target&action" to "subject list" maps to store the authorization permissions and refrain permissions in the memory. The service traverses the authentication policy DTOs first and adds and deletes the corresponding permissions to the map. Another map is also generated for refrained actions and subject lists. Then, each time a user performs an action, the system will check whether the user's subject is one of the refrained subjects of the action first. If so, it will deny access. Otherwise, the system will check whether the user is one of the subjects that can perform the action. If not, the system will also deny access to the target's action.
 
-
+## The Validation App
+We used spring boot + PostgreSQL + spring MVC + spring data rest to build the validation app. The main purpose of the app is to validate the library, so we minimized the logic part and emphasis on the different main usage support exploration parts.
+#### Class Diagram
+![class diagram](https://github.com/29Esther/quarter-project/blob/resources/class-diagram.png?raw=true)
+#### Users, Roles, and Actions Mapping
+![validate logic](https://github.com/29Esther/quarter-project/blob/resources/validate-logic.png?raw=true)
 
 # Test Steps & Results
-1. The library will compile the policy configuration into Java Classes, as indicated in [this file](<tbu:some-link-here>).
+1. The library will compile the policy configuration into Java Classes, as indicated in [this file](https://github.com/29Esther/quarter-project/blob/main/output.txt).
 2. The user obtains a JWT token. You could use any user [mentioned in the above section](https://github.com/29Esther/quarter-project/wiki/A-Ponder-based-Access-Control-in-Spring-Framework#users-roles-and-actions-mapping). And you will get a token with role information claimed(marked in the red box below). Other information can be configured on the KeyCloak admin page.
 ![jwt](https://github.com/29Esther/quarter-project/blob/resources/jwt.png?raw=true)
 3. Using the token to call some APIs. The application will reject/accept the user's requests based on the policy configurations.
