@@ -9,7 +9,9 @@ mvn clean spring-boot:run
 
 
 
-# Test Cases Overview
+# Test Cases
+## Validate logic diagram & Test cases overview
+![validate logic](https://github.com/29Esther/quarter-project/blob/resources/validate-logic.jpg?raw=true)
 ![test cases overview](https://github.com/29Esther/quarter-project/blob/resources/0_general_result.png?raw=true)
 
 ## 1. Admin verification
