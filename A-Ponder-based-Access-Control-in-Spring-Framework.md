@@ -35,11 +35,15 @@ ponder.config.file.name=policies.txt
 ```
 4. Add the following annotation to the file that you would like to check
 The annotation support the following file type, please check the link to find the usage example:
-* Controller class
-* Service class
-* Repo class
-* RepositoryEventHandler class
+* [A controller class](https://github.com/29Esther/quarter-project/blob/main/jwt-resource-server/src/main/java/com/ucd/ecs235/client/controller/CourseRegistrationController.java)
+* [A service class](https://github.com/29Esther/quarter-project/blob/main/jwt-resource-server/src/main/java/com/ucd/ecs235/client/service/CourseRegistrationService.java#L23)
+* [A repo class](https://github.com/29Esther/quarter-project/blob/main/jwt-resource-server/src/main/java/com/ucd/ecs235/client/repo/CourseRepo.java#L10)
+* [A repositoryEventHandler](https://github.com/29Esther/quarter-project/blob/main/jwt-resource-server/src/main/java/com/ucd/ecs235/client/repo/service/UserEventHandler.java#L17)
 * Other beans may also be supported
+
+## Comparison
+Using the service class as an example, we could see the difference with and without the Ponder library.
+![comparison](https://github.com/29Esther/quarter-project/blob/resources/comparasion.png?raw=true)
 
 # Implementation
 ## The Ponder “Compiler”
