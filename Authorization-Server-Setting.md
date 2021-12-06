@@ -58,3 +58,13 @@ Then, a response with a token of that user will be returned. The token should be
 Content-Type:application/json
 Authorization:bearer {{user_token}}
 ```
+A cURL example is provided below:
+```
+curl --location --request POST 'http://localhost:8083/auth/realms/ecs235/protocol/openid-connect/token' \
+--header 'Authorization: Basic and0Q2xpZW50OjcxZjZhMGZmLWFkNTItNGQzMy1iNDY4LWJiYzQ4Y2NlNDkzOQ==' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=password' \
+--data-urlencode 'client_id=jwtClient' \
+--data-urlencode 'username=admin1' \
+--data-urlencode 'password=admin1'
+```
