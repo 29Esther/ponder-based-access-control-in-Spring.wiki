@@ -21,49 +21,7 @@ inst auth+ GradeManagementPolicy0{
     target <Class> /CourseRegistrationService;
     action updateGrade();
 }
-
-inst auth+ GradeManagementPolicy1{
-    subject <Authentication> /ta;
-    target <Class> /CourseRegistrationService;
-    action updateGrade();
-}
-
-inst auth+ GradeManagementPolicy2{
-    subject <Authentication> /student;
-    target <Class> /CourseRegistrationService;
-    action updateGrade();
-}
-
-inst auth+ GradeManagementPolicy3{
-    subject <Authentication> /admin;
-    target <Class> /CourseRegistrationService;
-    action updateGrade();
-}
-
-inst auth+ courseManagementPolicy{
-    subject <Authentication> /admin;
-    target <Class> /CourseRegistrationService;
-    action createCourse(), updateCourse(), deleteCourse();
-}
-
-inst auth+ courseRegistrationPolicy{
-    subject <Authentication> /student;
-    target <Class> /CourseRegistrationService;
-    action createCourseRegistration(), deleteCourseRegistration();
-}
-
-inst auth+ userManagementPolicy{
-    subject <Authentication> /admin;
-    target <Class> /UserEventHandler;
-    action modify();
-}
-
-inst auth- GradeManagementPolicy4{
-    subject <Authentication> /admin;
-    target <Class> /CourseRegistrationService;
-    action updateGrade();
-}
-
+/** other authorization policies... **/
 inst auth+ filter1 {
     subject <Authentication> /lec;
     target <Class> /CourseRegistrationService;
