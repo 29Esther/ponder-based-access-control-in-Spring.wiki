@@ -51,9 +51,9 @@ grant_type:password
 username:{{username}} // username you set in the above section
 password:{{password}} // user password in the above section
 client_id:jwtClient
-client_secret:{{client_secret}} // Go to Client->Account->Credentials and press generate secret to get one.
+client_secret:{{client_secret}} // Go to Client->jwtClient(Account)->Credentials and press generate secret to get one.
 ```
-Then, a response with a token of that user will be returned. The token should be put in the HTTP header when you call the API as the following:
+Then, a response with a token of that user will be returned. The token should be put in the HTTP header when you call the API like the following:
 ```
 Content-Type:application/json
 Authorization:bearer {{user_token}}
