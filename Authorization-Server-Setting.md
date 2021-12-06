@@ -44,3 +44,17 @@ When you open the page, you should be able to see the 'ecs235' realm by default.
 #### Import
 ![import](https://github.com/29Esther/quarter-project/blob/resources/import.png?raw=true)
 
+# Getting a JWT token
+In this project, you can send a Post request to http://localhost:8083/auth/realms/ecs235/protocol/openid-connect/token with an x-www-form-urlencoded in data. The form contains the following information:
+```
+grant_type:password
+username:{{username}} // username you set in the above section
+password:{{password}} // user password in the above section
+client_id:jwtClient
+client_secret:{{client_secret}} // Go to Client->Account->Credentials and press generate secret to get one.
+```
+Then, a response with a token of that user will be returned. The token should be put in the HTTP header when you call the API as the following:
+```
+Content-Type:application/json
+Authorization:bearer {{user_token}}
+```
