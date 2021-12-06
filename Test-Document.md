@@ -7,7 +7,243 @@ mvn clean spring-boot:run
 ```
 3. install the integration test tool - [Postman](https://www.postman.com/downloads/).
 
+# Policy config file
+The security policy config file is "policies.txt" under the resource folder of the application. Once the security service is active, the config file will be loaded and converted to policy maps. The intermediate parse tree and the maps are also output to a file "output.txt". The content of the two files is shown in the following.
+```
+inst refrain GradeManagementRefPolicy {
+    subject <Authentication> /student;
+    target <Class> /CourseRegistrationService;
+    action updateGrade();
+}
 
+inst auth+ GradeManagementPolicy0{
+    subject <Authentication> /lec;
+    target <Class> /CourseRegistrationService;
+    action updateGrade();
+}
+
+inst auth+ GradeManagementPolicy1{
+    subject <Authentication> /ta;
+    target <Class> /CourseRegistrationService;
+    action updateGrade();
+}
+
+inst auth+ GradeManagementPolicy2{
+    subject <Authentication> /student;
+    target <Class> /CourseRegistrationService;
+    action updateGrade();
+}
+
+inst auth+ GradeManagementPolicy3{
+    subject <Authentication> /admin;
+    target <Class> /CourseRegistrationService;
+    action updateGrade();
+}
+
+inst auth+ courseManagementPolicy{
+    subject <Authentication> /admin;
+    target <Class> /CourseRegistrationService;
+    action createCourse(), updateCourse(), deleteCourse();
+}
+
+inst auth+ courseRegistrationPolicy{
+    subject <Authentication> /student;
+    target <Class> /CourseRegistrationService;
+    action createCourseRegistration(), deleteCourseRegistration();
+}
+
+inst auth+ userManagementPolicy{
+    subject <Authentication> /admin;
+    target <Class> /UserEventHandler;
+    action modify();
+}
+
+inst auth- GradeManagementPolicy4{
+    subject <Authentication> /admin;
+    target <Class> /CourseRegistrationService;
+    action updateGrade();
+}
+
+inst auth+ filter1 {
+    subject <Authentication> /lec;
+    target <Class> /CourseRegistrationService;
+    action VideoConf(BW, Priority)
+    { in BW=2 ; in Priority=3 ;}
+    if (inUCDavis()) {in BW=3; in Priority = 1;}
+}
+```
+Listing x. The input policies.
+```
+Start
+ PolicyStatement
+  Instance
+  RefrainPolicy
+   Refrain
+   PolicyName:GradeManagementRefPolicy
+   Subject
+    Type:<Authentication>
+    Domain:/guest
+   Target
+    Type:<Class>
+    Domain:/CourseRegistrationService
+   Action:createCourseRegistration()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:GradeManagementPolicy0
+    Subject
+     Type:<Authentication>
+     Domain:/lec
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationService
+    ActionList
+     Action:updateGrade()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:GradeManagementPolicy1
+    Subject
+     Type:<Authentication>
+     Domain:/ta
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationService
+    ActionList
+     Action:updateGrade()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:GradeManagementPolicy3
+    Subject
+     Type:<Authentication>
+     Domain:/admin
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationService
+    ActionList
+     Action:updateGrade()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:courseManagementPolicy
+    Subject
+     Type:<Authentication>
+     Domain:/admin
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationService
+    ActionList
+     Action:createCourse()
+     Action:updateCourse()
+     Action:deleteCourse()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:courseRegistrationPolicy
+    Subject
+     Type:<Authentication>
+     Domain:/student
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationService
+    ActionList
+     Action:createCourseRegistration()
+     Action:deleteCourseRegistration()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:userManagementPolicy
+    Subject
+     Type:<Authentication>
+     Domain:/admin
+    Target
+     Type:<Class>
+     Domain:/UserEventHandler
+    ActionList
+     Action:modify()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthMinusPolicyContent
+    AuthMinus
+    PolicyName:GradeManagementPolicy4
+    Subject
+     Type:<Authentication>
+     Domain:/admin
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationService
+    Action
+     ActionList
+      Action:updateGrade()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:courseRegistrationPolicy
+    Subject
+     Type:<Authentication>
+     Domain:/student
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationController
+    ActionList
+     Action:createCourseRegistration()
+     Action:deleteCourseRegistration()
+ PolicyStatement
+  Instance
+  AuthPolicy
+   AuthPlusPolicyContent
+    AuthPlus
+    PolicyName:filter1
+    Subject
+     Type:<Authentication>
+     Domain:/lec
+    Target
+     Type:<Class>
+     Domain:/CourseRegistrationService
+    ActionFilter
+     ActionName:VideoConf
+     ActionIn
+      ParameterName:BW
+      ParameterValue:2
+      ParameterName:Priority
+      ParameterValue:3
+     ActionCondition
+      Action:inUCDavis()
+     ActionIn
+      ParameterName:BW
+      ParameterValue:3
+      ParameterName:Priority
+      ParameterValue:1
+Authorization Map: 
+{CourseRegistrationService#_#createCourse: [admin]}
+{UserEventHandler#_#modify: [admin]}
+{CourseRegistrationService#_#updateCourse: [admin]}
+{CourseRegistrationController#_#createCourseRegistration: [student]}
+{CourseRegistrationService#_#updateGrade: [lec,ta]}
+{CourseRegistrationService#_#deleteCourseRegistration: [student]}
+{CourseRegistrationService#_#deleteCourse: [admin]}
+{CourseRegistrationController#_#deleteCourseRegistration: [student]}
+{CourseRegistrationService#_#createCourseRegistration: [student]}
+Refrain Map: 
+{CourseRegistrationService#_#createCourseRegistration: [guest]}
+```
+Listing x. The intermediate parse tree and the permission maps.
 
 # Test Cases
 ## Validate logic diagram & Test cases overview
